@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Kudurru.API/Kudurru.API.csproj" />
+  <Project Path="Kudurru.BLL/Kudurru.BLL.csproj" />
+  <Project Path="Kudurru.DAL/Kudurru.DAL.csproj" />
+</Solution>
