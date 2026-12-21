@@ -12,4 +12,9 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Kudurru.DAL\Kudurru.DAL.csproj" />
+    <ProjectReference Include="..\Kudurru.BLL\Kudurru.BLL.csproj" />
+  </ItemGroup>
+
 </Project>
