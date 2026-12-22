@@ -8,17 +8,19 @@ public class Site
     public string? Country { get; private set; }
     public DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
     public SiteHealth SiteHealth { get; private set; } = null!;
+    public ICollection<SiteOffer>? SiteOffers { get; private set; }
     
     protected Site() {}
 
-    public Site(string url, SiteHealth siteHealth, string? niche = null, string? country = null)
+    public Site(string url, string? niche = null, string? country = null)
     {
         if (string.IsNullOrWhiteSpace(url))
             throw new ArgumentException("URL is required.", nameof(url));
         
         Url = url.Trim();
-        SiteHealth = siteHealth;
         Niche = string.IsNullOrWhiteSpace(niche) ? null : niche.Trim();
         Country = string.IsNullOrWhiteSpace(country) ? null : country.Trim();
+        
+        SiteHealth = new SiteHealth();
     }
 }

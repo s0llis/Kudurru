@@ -11,11 +11,5 @@ public class SiteHealth
     public int? ErrorCount { get; private set; }
     public DateTimeOffset? NextCheckAt { get; private set; } = DateTimeOffset.UtcNow;
     
-    protected SiteHealth() {}
-
-    public SiteHealth(SiteStatuses previousStatus, SiteStatuses status = SiteStatuses.Pending)
-    {
-        PreviousStatus = previousStatus;
-        Status = status;
-    }
+    internal SiteHealth() {}
 }
