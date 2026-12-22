@@ -14,8 +14,7 @@ public class Site
 
     public Site(string url, string? niche = null, string? country = null)
     {
-        if (string.IsNullOrWhiteSpace(url))
-            throw new ArgumentException("URL is required.", nameof(url));
+        ArgumentException.ThrowIfNullOrWhiteSpace(url);
         
         url = url.Trim();
         niche = string.IsNullOrWhiteSpace(niche) ? null : niche.Trim();
