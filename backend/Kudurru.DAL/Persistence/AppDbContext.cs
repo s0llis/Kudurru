@@ -1,9 +1,14 @@
+using Kudurru.DAL.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Kudurru.DAL.Persistence;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
+    internal DbSet<Site> Sites => Set<Site>();
+    internal DbSet<SiteHealth> SiteHealths => Set<SiteHealth>();
+    internal DbSet<SiteOffer> SiteOffers => Set<SiteOffer>();
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
