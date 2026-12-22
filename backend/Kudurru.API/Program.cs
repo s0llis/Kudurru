@@ -1,5 +1,6 @@
 
 using DotNetEnv;
+using Kudurru.DAL;
 using Kudurru.DAL.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,9 +17,7 @@ var connectionString = $"Server = {Env.GetString("DB_HOST", "localhost")},{Env.G
                        $"Encrypt = false;" +
                        $"TrustServerCertificate = true;";
 
-builder.Services.AddOpenApi();
-
-builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
+builder.Services.AddDataAccess(connectionString);
 
 var app = builder.Build();
 
