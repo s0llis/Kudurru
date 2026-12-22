@@ -5,8 +5,7 @@ namespace Kudurru.DAL.Interfaces;
 public interface ISiteRepository
 {
     void Add(Site site);
-    void Update(Site site);
-    void Delete(int siteId);
-    Task<Site> GetByIdAsync(int siteId);
-    Task<IEnumerable<Site>> GetAllAsync();
+    void Remove(Site site);
+    Task<Site?> GetByIdAsync(int siteId, CancellationToken cancellationToken = default);
+    Task<IEnumerable<Site>> GetAllAsync(CancellationToken cancellationToken = default);
 }
