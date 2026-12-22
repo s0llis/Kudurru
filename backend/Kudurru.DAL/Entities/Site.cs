@@ -17,10 +17,22 @@ public class Site
         if (string.IsNullOrWhiteSpace(url))
             throw new ArgumentException("URL is required.", nameof(url));
         
-        Url = url.Trim();
-        Niche = string.IsNullOrWhiteSpace(niche) ? null : niche.Trim();
-        Country = string.IsNullOrWhiteSpace(country) ? null : country.Trim();
+        url = url.Trim();
+        niche = string.IsNullOrWhiteSpace(niche) ? null : niche.Trim();
+        country = string.IsNullOrWhiteSpace(country) ? null : country.Trim();
         
+        if(url.Length > 500)
+            throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
+        
+        if(niche?.Length > 100)
+            throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
+        
+        if(country?.Length > 100)
+            throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
+
+        Url = url;
+        Niche = niche;
+        Country = country;
         SiteHealth = new SiteHealth();
     }
 }

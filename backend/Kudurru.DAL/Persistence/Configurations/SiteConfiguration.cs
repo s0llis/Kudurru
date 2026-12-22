@@ -1,0 +1,20 @@
+using Kudurru.DAL.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace Kudurru.DAL.Persistence.Configurations;
+
+public class SiteConfiguration : IEntityTypeConfiguration<Site>
+{
+    public void Configure(EntityTypeBuilder<Site> builder)
+    {
+        builder.ToTable("Sites");
+
+        builder.HasKey(s => s.Id);
+
+        builder.Property(s => s.Url).IsRequired().HasMaxLength(500);
+        builder.Property(s => s.Niche).IsRequired(false).HasMaxLength(100);
+        builder.Property(s => s.Country).IsRequired(false).HasMaxLength(100);
+        builder.Property(s => s.CreatedAt).IsRequired();
+    }
+}
