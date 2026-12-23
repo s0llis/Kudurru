@@ -1,12 +1,10 @@
 namespace Kudurru.DAL.Entities.Sites;
 
-public class Site
+public class Site : BaseEntity<int>
 {
-    public int Id { get; private set; }
     public string Url { get; private set; } = null!;
     public string? Niche { get; private set; }
     public string? Country { get; private set; }
-    public DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
     public SiteHealth SiteHealth { get; private set; } = null!;
     public ICollection<SiteOffer>? SiteOffers { get; private set; }
     
