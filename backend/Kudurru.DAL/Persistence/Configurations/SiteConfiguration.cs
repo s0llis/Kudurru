@@ -1,4 +1,4 @@
-using Kudurru.DAL.Entities;
+using Kudurru.DAL.Entities.Sites;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

@@ -1,4 +1,4 @@
-namespace Kudurru.DAL.Entities;
+namespace Kudurru.DAL.Entities.Sites;
 
 public class SiteOffer
 {

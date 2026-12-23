@@ -1,6 +1,6 @@
 using Kudurru.DAL.Enums;
 
-namespace Kudurru.DAL.Entities;
+namespace Kudurru.DAL.Entities.Sites;
 
 public class SiteHealth
 {

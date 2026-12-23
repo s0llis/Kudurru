@@ -1,4 +1,4 @@
-using Kudurru.DAL.Entities;
+using Kudurru.DAL.Entities.Sites;
 using Kudurru.DAL.Interfaces;
 using Kudurru.DAL.Persistence;
 using Microsoft.EntityFrameworkCore;
