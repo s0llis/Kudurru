@@ -24,10 +24,10 @@ public class Site
             throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
         
         if(niche?.Length > 100)
-            throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
+            throw new ArgumentException("Niche should not exceed 100 character long.", nameof(url));
         
         if(country?.Length > 100)
-            throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
+            throw new ArgumentException("Country should not exceed 100 character long.", nameof(url));
 
         Url = url;
         Niche = niche;
