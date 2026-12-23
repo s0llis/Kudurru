@@ -1,3 +1,4 @@
+using Kudurru.DAL.Entities.Identity;
 using Kudurru.DAL.Entities.Sites;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     internal DbSet<Site> Sites => Set<Site>();
     internal DbSet<SiteHealth> SiteHealths => Set<SiteHealth>();
     internal DbSet<SiteOffer> SiteOffers => Set<SiteOffer>();
+    internal DbSet<User> Users => Set<User>();
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
