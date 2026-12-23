@@ -2,7 +2,7 @@ using Kudurru.DAL.Entities.Sites;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Kudurru.DAL.Persistence.Configurations;
+namespace Kudurru.DAL.Persistence.Configurations.Sites;
 
 public class SiteHealthConfiguration : IEntityTypeConfiguration<SiteHealth>
 {
