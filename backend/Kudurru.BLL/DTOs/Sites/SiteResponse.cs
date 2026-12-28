@@ -3,7 +3,7 @@ namespace Kudurru.BLL.DTOs.Sites;
 public record SiteResponse(
     int Id,
     DateTimeOffset CreatedAt,
-    string Url,
+    string Host,
     string? Niche,
     string? Country,
     string HealthStatus

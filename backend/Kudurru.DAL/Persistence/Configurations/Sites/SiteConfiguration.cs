@@ -12,7 +12,7 @@ public class SiteConfiguration : IEntityTypeConfiguration<Site>
 
         builder.HasKey(s => s.Id);
 
-        builder.Property(s => s.Url).IsRequired().HasMaxLength(500);
+        builder.Property(s => s.Host).IsRequired().HasMaxLength(500);
         builder.Property(s => s.Niche).IsRequired(false).HasMaxLength(100);
         builder.Property(s => s.Country).IsRequired(false).HasMaxLength(100);
         builder.Property(s => s.CreatedAt).IsRequired();
