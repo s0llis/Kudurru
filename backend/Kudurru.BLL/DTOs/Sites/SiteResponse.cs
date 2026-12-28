@@ -5,5 +5,6 @@ public record SiteResponse(
     DateTimeOffset CreatedAt,
     string Url,
     string? Niche,
-    string? Country
+    string? Country,
+    string HealthStatus
     );
