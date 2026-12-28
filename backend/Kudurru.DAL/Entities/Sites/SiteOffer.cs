@@ -9,7 +9,7 @@ public class SiteOffer
     public string Currency { get; private set; } = null!;
     public string Source { get; private set; } = null!;
     
-    protected SiteOffer() {}
+    internal SiteOffer() {}
 
     public SiteOffer(int siteId, int price, string currency, string source)
     {
@@ -22,7 +22,7 @@ public class SiteOffer
         source = source.Trim();
         
         if(currency.Length != 3)
-            throw new ArgumentException("Currency must be a 3-letter code.", nameof(source));
+            throw new ArgumentException("Currency must be a 3-letter code.", nameof(currency));
     
         if(source.Length > 500)
             throw new ArgumentException("Source should not exceed 500 character long.", nameof(source));

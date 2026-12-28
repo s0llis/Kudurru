@@ -9,7 +9,7 @@ public class User : BaseEntity<Guid>
     public string PasswordHash { get; private set; } = null!;
     public UserRoles Role { get; private set; } = UserRoles.User;
     
-    protected User() {}
+    internal User() {}
 
     public User(string username, string email, string passwordHash, UserRoles role = UserRoles.User)
     {

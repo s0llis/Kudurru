@@ -8,7 +8,7 @@ public class Site : BaseEntity<int>
     public SiteHealth SiteHealth { get; private set; } = null!;
     public ICollection<SiteOffer>? SiteOffers { get; private set; }
     
-    protected Site() {}
+    internal Site() {}
 
     public Site(string url, string? niche = null, string? country = null)
     {
@@ -22,10 +22,10 @@ public class Site : BaseEntity<int>
             throw new ArgumentException("URL should not exceed 500 character long.", nameof(url));
         
         if(niche?.Length > 100)
-            throw new ArgumentException("Niche should not exceed 100 character long.", nameof(url));
+            throw new ArgumentException("Niche should not exceed 100 character long.", nameof(niche));
         
         if(country?.Length > 100)
-            throw new ArgumentException("Country should not exceed 100 character long.", nameof(url));
+            throw new ArgumentException("Country should not exceed 100 character long.", nameof(country));
 
         Url = url;
         Niche = niche;
