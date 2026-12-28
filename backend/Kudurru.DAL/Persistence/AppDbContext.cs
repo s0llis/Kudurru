@@ -10,6 +10,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     internal DbSet<SiteHealth> SiteHealths => Set<SiteHealth>();
     internal DbSet<SiteOffer> SiteOffers => Set<SiteOffer>();
     internal DbSet<User> Users => Set<User>();
+    internal DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
