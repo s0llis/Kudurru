@@ -10,7 +10,8 @@ internal class BaseRepository<TEntity, TId>(AppDbContext context) : IBaseReposit
     where TEntity : BaseEntity<TId>
     where TId : struct
 {
-    protected readonly DbSet<TEntity> DbSet = context.Set<TEntity>();
+        protected AppDbContext Context { get; } = context;
+        protected DbSet<TEntity> DbSet { get; } = context.Set<TEntity>();
     
     public void Add(TEntity entity)
     {
@@ -22,12 +23,12 @@ internal class BaseRepository<TEntity, TId>(AppDbContext context) : IBaseReposit
         DbSet.Remove(entity);
     }
 
-    public virtual async Task<TEntity?> GetByIdAsync(TId id, CancellationToken cancellationToken)
+    public async Task<TEntity?> GetByIdAsync(TId id, CancellationToken cancellationToken)
     {
         return await DbSet.FirstOrDefaultAsync(t => t.Id.Equals(id), cancellationToken);
     }
 
-    public virtual async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken cancellationToken)
     {
         return await DbSet
             .AsNoTracking()

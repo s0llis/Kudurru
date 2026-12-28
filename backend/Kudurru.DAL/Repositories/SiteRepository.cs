@@ -7,21 +7,18 @@ namespace Kudurru.DAL.Repositories;
 
 internal class SiteRepository(AppDbContext context) : BaseRepository<Site, int>(context), ISiteRepository
 {
-    public override async Task<Site?> GetByIdAsync(int id, CancellationToken cancellationToken)
+    public async Task<SiteHealth?> GetSiteHealthBySiteId(int siteId, 
+        CancellationToken cancellationToken = default)
     {
-        return await DbSet
-            .Include(s => s.SiteHealth)
-            .Include(s => s.SiteOffers)
-            .AsSplitQuery()
-            .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+        return await Context.SiteHealths.FirstOrDefaultAsync(sh => sh.SiteId == siteId, cancellationToken);
     }
 
-    public override async Task<IEnumerable<Site>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IEnumerable<SiteOffer>> GetSiteOffersBySiteId(int siteId,
+        CancellationToken cancellationToken = default)
     {
-        return await DbSet
-            .Include(s => s.SiteHealth)
-            .Include(s => s.SiteOffers)
-            .AsSplitQuery()
+        return await Context.SiteOffers
+            .Where(so => so.SiteId == siteId)
+            .AsNoTracking()
             .ToListAsync(cancellationToken);
     }
 }
