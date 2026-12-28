@@ -19,6 +19,7 @@ public class SiteHealthConfiguration : IEntityTypeConfiguration<SiteHealth>
 
         builder.HasOne(h => h.Site)
             .WithOne(s => s.SiteHealth)
-            .HasForeignKey<SiteHealth>(h => h.SiteId);
+            .HasForeignKey<SiteHealth>(h => h.SiteId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

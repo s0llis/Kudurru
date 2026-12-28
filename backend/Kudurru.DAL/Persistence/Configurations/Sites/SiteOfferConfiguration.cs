@@ -18,6 +18,7 @@ public class SiteOfferConfiguration : IEntityTypeConfiguration<SiteOffer>
 
         builder.HasOne(o => o.Site)
             .WithMany(s => s.SiteOffers)
-            .HasForeignKey(o => o.SiteId);
+            .HasForeignKey(o => o.SiteId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }
