@@ -1,0 +1,20 @@
+using FluentValidation;
+using Kudurru.BLL.DTOs.Sites;
+
+namespace Kudurru.BLL.Validators.Sites;
+
+public class CreateSiteRequestValidator : AbstractValidator<CreateSiteRequest>
+{
+    public CreateSiteRequestValidator()
+    {
+        RuleFor(s => s.Host)
+            .NotEmpty().WithMessage("Host cannot be empty.")
+            .MaximumLength(500).WithMessage("Host length must not exceed 500 characters long.");
+        
+        RuleFor(s => s.Niche)
+            .MaximumLength(100).WithMessage("Niche length must not exceed 100 characters long.");
+        
+        RuleFor(s => s.Country)
+            .MaximumLength(100).WithMessage("Country length must not exceed 100 characters long.");
+    }
+}
