@@ -1,5 +1,6 @@
 
 using DotNetEnv;
+using Kudurru.BLL;
 using Kudurru.DAL;
 using Kudurru.DAL.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,7 @@ var connectionString = $"Server = {Env.GetString("DB_HOST", "localhost")},{Env.G
                        $"TrustServerCertificate = true;";
 
 builder.Services.AddDataAccess(connectionString);
+builder.Services.AddBusinessLogic();
 
 var app = builder.Build();
 
