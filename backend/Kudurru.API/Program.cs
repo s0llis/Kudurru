@@ -1,5 +1,6 @@
 
 using DotNetEnv;
+using Kudurru.API.Infrastructure.Filters;
 using Kudurru.BLL;
 using Kudurru.DAL;
 using Kudurru.DAL.Persistence;
@@ -20,6 +21,8 @@ var connectionString = $"Server = {Env.GetString("DB_HOST", "localhost")},{Env.G
 
 builder.Services.AddDataAccess(connectionString);
 builder.Services.AddBusinessLogic();
+
+builder.Services.AddControllers(o => o.Filters.Add<ValidationFilter>());
 
 var app = builder.Build();
 
