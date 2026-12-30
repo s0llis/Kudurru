@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Kudurru.DAL.Entities;
 using Kudurru.DAL.Entities.Sites;
 using Kudurru.DAL.Interfaces;
@@ -33,5 +34,11 @@ internal class BaseRepository<TEntity, TId>(AppDbContext context) : IBaseReposit
         return await DbSet
             .AsNoTracking()
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<bool> IsExistsAsync(Expression<Func<TEntity, bool>> predicate,
+        CancellationToken cancellationToken)
+    {
+        return await DbSet.AnyAsync(predicate, cancellationToken);
     }
 }
