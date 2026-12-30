@@ -22,8 +22,8 @@ public class Site : BaseEntity<int>
         niche = string.IsNullOrWhiteSpace(niche) ? null : niche.Trim();
         country = string.IsNullOrWhiteSpace(country) ? null : country.Trim();
         
-        if(host.Length > 500)
-            throw new ArgumentException("URL should not exceed 500 character long.", nameof(host));
+        if(host.Length > 253)
+            throw new ArgumentException("URL should not exceed 253 character long.", nameof(host));
         
         if(niche?.Length > 100)
             throw new ArgumentException("Niche should not exceed 100 character long.", nameof(niche));

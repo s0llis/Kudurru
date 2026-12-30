@@ -9,7 +9,7 @@ public class CreateSiteRequestValidator : AbstractValidator<CreateSiteRequest>
     {
         RuleFor(s => s.Host)
             .NotEmpty().WithMessage("Host cannot be empty.")
-            .MaximumLength(500).WithMessage("Host length must not exceed 500 characters long.");
+            .MaximumLength(253).WithMessage("Host length must not exceed 253 characters long.");
         
         RuleFor(s => s.Niche)
             .NotEmpty().WithMessage("Niche cannot be empty.")
