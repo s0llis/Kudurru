@@ -32,4 +32,8 @@ public class Site : BaseEntity<int>
         Country = country;
         SiteHealth = new SiteHealth();
     }
+
+    public void UpdateHost(string host) => Host = host.Trim();
+    public void UpdateNiche(string niche) => Niche = string.IsNullOrWhiteSpace(niche) ? null : niche.Trim();
+    public void UpdateCountry(string country) => Country = string.IsNullOrWhiteSpace(country) ? null : country.Trim();
 }
