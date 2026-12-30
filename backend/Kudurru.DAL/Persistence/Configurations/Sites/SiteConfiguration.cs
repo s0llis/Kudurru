@@ -16,5 +16,10 @@ public class SiteConfiguration : IEntityTypeConfiguration<Site>
         builder.Property(s => s.Niche).IsRequired(false).HasMaxLength(100);
         builder.Property(s => s.Country).IsRequired(false).HasMaxLength(100);
         builder.Property(s => s.CreatedAt).IsRequired();
+
+        builder.HasOne(s => s.Sheet)
+            .WithMany(sh => sh.Sites)
+            .HasForeignKey(s => s.SheetId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

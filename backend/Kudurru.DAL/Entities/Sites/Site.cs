@@ -1,3 +1,5 @@
+using Kudurru.DAL.Entities.Tables;
+
 namespace Kudurru.DAL.Entities.Sites;
 
 public class Site : BaseEntity<int>
@@ -7,10 +9,12 @@ public class Site : BaseEntity<int>
     public string? Country { get; private set; }
     public SiteHealth SiteHealth { get; private set; } = null!;
     public ICollection<SiteOffer>? SiteOffers { get; private set; }
+    public int SheetId { get; private set; }
+    public Sheet Sheet { get; private set; } = null!;
     
     internal Site() {}
 
-    public Site(string host, string? niche = null, string? country = null)
+    public Site(string host, int sheetId, string? niche = null, string? country = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(host);
         
