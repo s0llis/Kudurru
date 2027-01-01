@@ -11,7 +11,7 @@ public class Sheet : BaseEntity<int>
     
     internal Sheet() {}
     
-    public Sheet(string name)
+    internal Sheet(string name)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
 

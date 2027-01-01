@@ -11,7 +11,7 @@ public class SiteOffer
     
     internal SiteOffer() {}
 
-    public SiteOffer(int siteId, int price, string currency, string source)
+    internal SiteOffer(int siteId, int price, string currency, string source)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(price);
         ArgumentException.ThrowIfNullOrWhiteSpace(currency);
