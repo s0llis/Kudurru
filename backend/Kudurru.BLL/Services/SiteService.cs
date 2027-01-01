@@ -16,9 +16,14 @@ internal class SiteService(
     {
         if (await unitOfWork.SiteRepository.IsExistsAsync(s => s.Host == request.Host, cancellationToken))
             throw new ConflictException($"Site with {request.Host} host already exists.");
+
+        if (!await unitOfWork.TableRepository.IsExistsAsync(
+                t => t.Sheets.Any(sh => sh.Id == request.SheetId), cancellationToken))
+            throw new NotFoundException($"Sheet with id {request.SheetId} not found.");
         
         var site = new Site(
             request.Host,
+            request.SheetId,
             request.Niche,
             request.Country
             );

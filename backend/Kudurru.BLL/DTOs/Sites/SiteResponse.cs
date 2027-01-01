@@ -6,5 +6,6 @@ public record SiteResponse(
     string Host,
     string? Niche,
     string? Country,
-    string HealthStatus
+    string HealthStatus,
+    int SheetId
     );
