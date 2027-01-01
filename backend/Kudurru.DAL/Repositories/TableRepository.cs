@@ -7,11 +7,12 @@ namespace Kudurru.DAL.Repositories;
 
 internal class TableRepository(AppDbContext context) : BaseRepository<Table, int>(context), ITableRepository
 {
-    public async Task<IEnumerable<Sheet>> GetSheetsByTableId(int tableId, CancellationToken cancellationToken)
+    public async Task<Table?> GetTableWithSheetsAsync(int tableId, CancellationToken cancellationToken)
     {
-        return await Context.Sheets
+        return await DbSet
             .AsNoTracking()
-            .Where(sh => sh.TableId == tableId)
-            .ToListAsync(cancellationToken);
+            .Include(t => t.Sheets)
+            .FirstOrDefaultAsync(t => t.Id == tableId, cancellationToken);
+
     }
 }
