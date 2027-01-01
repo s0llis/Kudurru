@@ -11,7 +11,7 @@ public class Sheet : BaseEntity<int>
     
     internal Sheet() {}
     
-    public Sheet(string name, int tableId)
+    public Sheet(string name)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
 
@@ -21,6 +21,5 @@ public class Sheet : BaseEntity<int>
             throw new ArgumentException("Name shouldn't exceed 100 characters long", nameof(name));
 
         Name = name;
-        TableId = tableId;
     }
 }

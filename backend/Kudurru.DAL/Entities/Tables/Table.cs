@@ -22,6 +22,6 @@ public class Table : BaseEntity<int>
 
         Name = name;
         OwnerId = ownerId;
-        Sheets.Add(new Sheet(firstSheetName, Id));
+        Sheets.Add(new Sheet(firstSheetName));
     }
 }
